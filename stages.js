@@ -1,0 +1,1 @@
+export const STAGES = ['Booking Confirmed','Pre-Production','Team Assigned','Equipment Prepared','Shoot In Progress','Shoot Completed','Media Backup','Photo Selection','Editing In Progress','Quality Review','Client Gallery Prepared','Delivered','Project Closed'];

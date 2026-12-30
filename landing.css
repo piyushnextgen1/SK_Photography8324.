@@ -1,0 +1,10 @@
+body{margin:0;font:17px/1.7 "DM Sans",Arial,sans-serif;background:#17162a;color:#f1ecf5}a{color:inherit}
+nav,main{max-width:1200px;margin:auto;padding:20px 24px}nav{letter-spacing:.06em;font-size:14px;color:#b3adc6}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.2}h1{font-size:clamp(40px,7vw,80px);margin:0 0 16px}h2{font-size:clamp(26px,4vw,38px);margin:64px 0 20px}
+p,ol{max-width:68ch}.hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;padding:32px;border:1px solid #37344f;background:#1f1d36 center/cover}
+.cta a{display:inline-block;background:#f1ecf5;color:#17162a;padding:13px 22px;margin:0 8px 8px 0;text-decoration:none}
+.points{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}.points li{border:1px solid #37344f;padding:22px}
+.album h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:24px}.album h3 a{font:14px "DM Sans",sans-serif;align-self:center}
+.wall{columns:3 260px;column-gap:14px}.wall img{display:block;width:100%;margin-bottom:14px;break-inside:avoid}
+@media(max-width:600px){.hero{padding:22px;min-height:360px}main>p.cta{padding-bottom:60px}}
+@media(min-width:601px){.cta a[style]{display:none!important}}

@@ -1,0 +1,12 @@
+# Checklist (all unticked until you verify)
+- [ ] Backup made and a restore practised
+- [ ] Migrations applied on test, then production
+- [ ] health.html all green
+- [ ] Owner, manager, member logins behave as expected
+- [ ] Private gallery: wrong password, favourites, both downloads, revoke
+- [ ] One inquiry taken through to final payment and delivery
+- [ ] AI tested or left off
+- [ ] Service area (your pages say Pune, Maharashtra) and service wording confirmed
+- [ ] Phone checks, PageSpeed Insights run
+- [ ] Domain and HTTPS
+- [ ] Owner approves release

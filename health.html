@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>System health | SK Photography</title></head>
+<body style="font:16px/1.7 system-ui;max-width:640px;margin:auto;padding:16px;overflow-wrap:anywhere"><a href="index.html">← Website</a><h1>System health</h1><p>Read-only checks. Uploads and downloads still need a manual test.</p><ul id="out"><li>Checking…</li></ul>
+<script type="module">
+import { supabase as db } from './supabase.js';
+const out = document.getElementById('out');
+const line = (name, ok, note = '') => out.append(Object.assign(document.createElement('li'), { textContent: `${ok ? '✅' : '❌'} ${name}${note ? ': ' + note : ''}` }));
+const { data: { session } } = await db.auth.getSession();
+const owner = session && (await db.rpc('is_owner')).data;
+out.replaceChildren();
+if (!owner) line('Owner sign-in', false, 'sign in on the website first, after running migration.sql');
+else {
+  line('Owner sign-in', true);
+  for (const t of ['albums','photos','inquiries','galleries','clients','bookings','payments','ai_settings','members','site_settings']) {
+    const { error } = await db.from(t).select('*', { head: true, count: 'exact' });
+    line(`Table ${t}`, !error, error ? error.message || 'missing or not permitted' : '');
+  }
+  for (const b of ['photography','client-galleries']) { const { error } = await db.storage.from(b).list('', { limit: 1 }); line(`Storage ${b} can be listed`, !error, error?.message); }
+  for (const [fn, body] of [['gallery', { action: 'ping' }], ['ai', { action: 'status' }]]) {
+    const { data, error } = await db.functions.invoke(fn, { body });
+    // The gallery function rejects a request with no session, which shows it is running
+    const up = !error || (fn === 'gallery' && error.context?.status === 401);
+    line(`Function ${fn}`, up, up ? (fn === 'ai' ? (data.configured ? 'provider secrets set' : 'no provider configured') : '') : 'not deployed or failing');
+  }
+}
+</script></body></html>
